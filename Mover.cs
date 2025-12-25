@@ -1,0 +1,27 @@
+using UnityEngine;
+
+public class Mover : MonoBehaviour
+{
+    [SerializeField] float moveSpeed = 1f;
+    void Start()
+    {
+        BemVindoMetodo();
+    }
+    void Update()
+    {
+        PlayerMovemment();
+    }
+    void BemVindoMetodo() 
+    {
+        Debug.Log("Bem Vindo ao Game do Panda!");
+        Debug.Log("Mova usando as setas ou o WASD!");
+        Debug.Log("Desvie dos obstáculos!!");
+    }
+    void PlayerMovemment() 
+    {
+        float xValue = Input.GetAxis("Horizontal") * moveSpeed * Time.deltaTime;
+        float yValue = 0f;
+        float zValue = Input.GetAxis("Vertical") * moveSpeed * Time.deltaTime;
+        transform.Translate(xValue, yValue, zValue);
+    }
+}
